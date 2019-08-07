@@ -4,7 +4,9 @@
 
   **MST**: i'd argue that it must be in the channel configuration definition in the genesis block (or any later update): This is the only place "humans" approve it (when joining a channel and/or signing a config upgrade).  Certainly it must be there for clients which are part of an org and rely on their orgs peer/admin to ensure their security. A normal chaincode as ercc cannot really give you the necessary assurance as the peer endorsement is mechanical and i don't see how you can code realistically any security check on MRENCLAVE inside a chaincode (at least baring major breakthrouhs in property based attestation). Iff the client enforces everything, then maybe you could encode it just inside ecc with the client verifying the appropriateness before engaging the first time.
 
-PS: i was originally thinking you could also make it explicit
+  PS: i was originally thinking you could also make it explicit
+
+  **BUR**: yes, I agree with MST. TLCC MRENCLAVE should be written to the ledger with the genesis block or some other special FPC configuration transaction. I suggest that we create a task to identify how to write FPC configurations tx to the ledger and how this information can be accessed and processed.
 
 * similarly for the IAS certificates, where should those be stored?
   **MST**: seems to me to be the identical situation as for TLCC MRENCLAVE
